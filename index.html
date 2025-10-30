@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Smart VLF Cable Analyzer Pro</title>
+<style>
+  :root {
+    --primary:#0078d7;
+    --primary-2:#00aaff;
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --muted:#666;
+    --table-head:#0078d7;
+  }
+  html,body {
+    height:100%;
+    margin:0;
+    padding:0;
+    font-family:Tahoma, Arial, sans-serif;
+    background:var(--bg);
+    color:#111;
+  }
+  .wrap{max-width:1000px;margin:28px auto;padding:18px}
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.10);
+    overflow:hidden;
+  }
+  header.app-header{
+    padding:22px;
+    color:#fff;
+    background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  }
+  header.app-header .titles{text-align:center}
+  header.app-header h1{margin:0;font-size:24px;font-weight:700}
+  header.app-header h2{margin:6px 0 0;font-size:14px;font-weight:500}
+  header.app-header h3{margin:6px 0 0;font-size:13px;font-weight:400}
+  .content{padding:20px}
+  .controls{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+  }
+  input[type="file"]{
+    display:block;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #dcdcdc;
+    background:#fafafa;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  button{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:700;
+    transition:transform .12s ease,background .12s;
+  }
+  button.secondary{background:#e0e0e0;color:#111;font-weight:700;}
+  button:active{transform:translateY(1px)}
+  .progress-wrap{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  progress#progressBar{width:95%;height:14px;border-radius:10px;background:#eee}
+  .status{font-weight:700;color:var(--muted)}
+  .table-wrap{padding:16px}
+  .table-scroll{overflow-x:auto;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.04);
+    min-width:800px;
+  }
+  th,td{padding:10px 8px;text-align:center;border-bottom:1px solid #eee;font-size:13px}
+  thead th{background:var(--table-head);color:#fff;font-weight:700}
+  tbody tr:nth-child(even){background:#fbfbff}
+  .actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  #downloadBtn{display:none;padding:8px 12px;border-radius:8px}
+  footer.app-footer{
+    margin-top:18px;background:#eaf3ff;padding:14px 12px;text-align:center;
+    font-size:14px;color:#111;border-top:1px solid rgba(0,0,0,0.03)
+  }
+  footer .icons{display:flex;gap:14px;justify-content:center;align-items:center;font-weight:700}
+  footer .icons .person{color:var(--primary);font-size:18px}
+  footer .icons .phone{color:#111;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <header class="app-header">
+      <div class="titles">
+        <h1>Smart VLF Cable Analyzer Pro</h1>
+        <h2>نظام فحص تقارير الكابلات الذكي (VLF) – النسخة الاحترافية</h2>
+        <h3>إدارة كهرباء الطائف – قسم استلام الأصول</h3>
+      </div>
+    </header>
+    <div class="content">
+      <div class="controls">
+        <div class="small">📂 يرجى رفع ملفات تقارير الفحص (PDF) — يدعم رفع عدة ملفات</div>
+        <input id="fileInput" type="file" accept="application/pdf" multiple>
+        <div class="buttons">
+          <button id="startBtn">ابدأ الفحص</button>
+          <button id="clearBtn" class="secondary">مسح</button>
+        </div>
+        <div class="progress-wrap">
+          <progress id="progressBar" value="0" max="100"></progress>
+          <div id="status" class="status"></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table id="resultsTable" style="display:none;">
+            <thead>
+              <tr>
+                <th>اسم الملف</th>
+                <th>النتيجة</th>
+                <th>عدد الفازات</th>
+                <th>أعلى تيار تسريب</th>
+                <th>قيمة الجهد</th>
+                <th>قيمة المقاومة</th>
+                <th>مدة الاختبار</th>
+                <th>ملاحظة</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="downloadBtn" class="secondary">تنزيل النتائج (CSV)</button>
+        </div>
+      </div>
+    </div>
+    <footer class="app-footer">
+      <div>© جميع الحقوق محفوظة 2025</div>
+      <div>عايد خويتم جود الله السواط</div>
+      <div class="icons">
+        <span class="person">👤 81233</span>
+        <span class="phone">📞 89340</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+const fileInput=document.getElementById('fileInput'),
+startBtn=document.getElementById('startBtn'),
+clearBtn=document.getElementById('clearBtn'),
+progressBar=document.getElementById('progressBar'),
+statusTxt=document.getElementById('status'),
+resultsTable=document.getElementById('resultsTable'),
+tbody=resultsTable.querySelector('tbody'),
+downloadBtn=document.getElementById('downloadBtn');
+
+function normalizeText(s){return s.replace(/\u00A0/g,' ').replace(/\s+/g,' ').trim();}
+
+async function extractPdfText(file){
+  try{
+    const buf=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    let text='';
+    for(let i=1;i<=pdf.numPages;i++){
+      const page=await pdf.getPage(i);
+      const content=await page.getTextContent();
+      text+=content.items.map(it=>it.str).join(' ')+'\n';
+    }
+    return text;
+  }catch(e){
+    console.error('PDF read error',e);
+    return'';
+  }
+}
+
+function analyzeText(t){
+  t=normalizeText(t);
+  const resultObj={result:'-',phases:'-',leakage:'-',voltage:'-',resistance:'-',duration:'-',note:''};
+
+  // Detect phases
+  const phases = ['A','B','C'].filter(p => new RegExp(`Measurements/Results\\s*Phase\\s*${p}:`,'i').test(t));
+  resultObj.phases = phases.length || '-';
+
+  // Determine result
+  const phaseResults = [...t.matchAll(/Finished successfully|Acceptable|Failed|Unacceptable/gi)].map(x=>x[0].toLowerCase());
+  if(phaseResults.length>0){
+    if(phaseResults.every(r=>r.includes('finished')||r.includes('acceptable'))){
+      resultObj.result='✅ مقبول';
+    }else{
+      resultObj.result='❌ غير مقبول';
+    }
+  }
+
+  // Leakage current
+  const leak=[...t.matchAll(/(\d+(?:[.,]\d+)?)\s*(µA|uA|mA)/ig)];
+  if(leak.length){
+    const nums=leak.map(m=>parseFloat(m[1].replace(',','.')));
+    const units=leak.map(m=>m[2]);
+    const maxIndex=nums.indexOf(Math.max(...nums));
+    resultObj.leakage=nums[maxIndex]+' '+units[maxIndex];
+  }
+
+  // Voltage
+  const v=[...t.matchAll(/(\d+(?:[.,]\d+)?)\s*(kV|kVrms|kV\s*rms|kV\s*AC)/ig)];
+  if(v.length){
+    const vals=v.map(m=>parseFloat(m[1].replace(',','.')));
+    resultObj.voltage=Math.max(...vals)+' kV';
+  }
+
+  // Resistance
+  const r=t.match(/([><=]?\s*\d+(?:[.,]\d+)?)\s*(GΩ|MΩ|GOhm|MOhm)/i);
+  if(r)resultObj.resistance=r[0];
+
+  // Duration
+  const d=t.match(/(\d{1,2}:\d{2}:\d{2})|(\d+\s*(min|دقيقة|minutes))/i);
+  if(d)resultObj.duration=d[0];
+
+  return resultObj;
+}
+
+async function processFiles(files){
+  const total=files.length;
+  resultsTable.style.display='table';
+  tbody.innerHTML='';
+  downloadBtn.style.display='none';
+  progressBar.value=0;
+  statusTxt.textContent='جاري فحص الملفات...';
+
+  for(let i=0;i<total;i++){
+    const file=files[i];
+    const text=await extractPdfText(file);
+    const info=analyzeText(text);
+
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${file.name}</td>
+      <td>${info.result}</td>
+      <td>${info.phases}</td>
+      <td>${info.leakage}</td>
+      <td>${info.voltage}</td>
+      <td>${info.resistance}</td>
+      <td>${info.duration}</td>
+      <td>${info.note||'-'}</td>
+    `;
+    tbody.appendChild(tr);
+    progressBar.value=Math.round(((i+1)/total)*100);
+    await new Promise(r=>setTimeout(r,150));
+  }
+
+  statusTxt.textContent=`تم فحص ${total} ملف بنجاح`;
+  downloadBtn.style.display='inline-block';
+}
+
+startBtn.onclick=async()=>{
+  const files=fileInput.files;
+  if(!files.length)return alert('يرجى اختيار ملفات PDF أولاً.');
+  await processFiles(files);
+}
+clearBtn.onclick=()=>{
+  fileInput.value='';
+  tbody.innerHTML='';
+  resultsTable.style.display='none';
+  progressBar.value=0;
+  statusTxt.textContent='';
+  downloadBtn.style.display='none';
+}
+downloadBtn.onclick=()=>{
+  const rows=[...tbody.querySelectorAll('tr')];
+  let csv='\uFEFFاسم الملف;النتيجة;عدد الفازات;أعلى تيار تسريب;قيمة الجهد;قيمة المقاومة;مدة الاختبار;ملاحظة\n';
+  rows.forEach(r=>{
+    const cols=[...r.children].map(td=>`"${td.innerText.replace(/"/g,'""')}"`);
+    csv+=cols.join(';')+'\n';
+  });
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='Cable_Report_Results.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
